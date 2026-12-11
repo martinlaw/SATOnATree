@@ -1,0 +1,31 @@
+---
+title: "Q2"
+author: "anisha tehim"
+date: "2026-12-11"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Packages
+```{r}
+library(readr)
+library(kableExtra)
+```
+
+# Import Data
+```{r}
+combinedDataCleaned <- read_csv("combinedDataCleaned.csv")
+```
+
+# Prevalence
+```{r}
+MH_PH_table <- table(combinedDataCleaned$PH, 
+      combinedDataCleaned$MH, 
+      dnn = c("PH", "MH"))
+
+prop.table(MH_PH_table)
+```
+

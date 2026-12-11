@@ -1,0 +1,32 @@
+---
+title: "Q1"
+author: "anisha tehim"
+date: "2026-12-11"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Libraries
+```{r}
+library(readr)
+```
+
+
+# Import Data
+```{r}
+combinedDataCleaned <- read_csv("combinedDataCleaned.csv")
+```
+
+# Binomial Regression
+```{r}
+str(combinedDataCleaned)
+
+binRegression <- glm(factor(Belief) ~ factor(PH) + factor(MH) + Age + factor(Gender), 
+                 data = combinedDataCleaned,
+                 family = binomial(link = "logit"))
+summary(binRegression)
+```
+

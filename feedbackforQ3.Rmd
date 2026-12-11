@@ -1,0 +1,47 @@
+---
+title: "Q3"
+author: "SATOnATree"
+date: "2026-12-11"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+Definition of age bands
+
+```{r}
+library(readr)
+combinedDataCleaned <- read_csv("combinedDataCleaned.csv")
+# Assumption: 8 age bands corresponding to age intervals 0; 10; 20; 30; 40; 50; 60; 70; "inf"
+
+combinedDataCleaned$Agebands <- cut(x = combinedDataCleaned$Age, 
+                                    breaks = c(0, 10, 20, 30, 40, 50, 60, 70, Inf), 
+                                    labels = c(1, 2, 3, 4, 5, 6, 7, 8))
+
+```
+
+Comparison of sample and population for cases along region, gender, ageband, SES
+
+```{r}
+
+# Univariate variable distributions in sample
+
+## Age
+plot(combinedDataCleaned$Agebands)
+
+# SES 
+plot(as.factor(combinedDataCleaned$SES5))
+
+#Region
+plot(as.factor(combinedDataCleaned$Region))
+
+#Gender
+plot(as.factor(combinedDataCleaned$Gender))
+
+# Univariate variable distributions in population
+
+#TBD
+
+
+```
