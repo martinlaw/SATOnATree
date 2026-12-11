@@ -1,0 +1,68 @@
+---
+title: "feedback cleaning"
+output: html_document
+date: "2026-12-11"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r }
+library("here")
+library("openxlsx")
+A <- read.xlsx(xlsxFile=here("A.xlsx"))
+B <- read.xlsx(xlsxFile=here("B.xlsx"))
+P <- read.xlsx(xlsxFile=here("P.xlsx"))
+SouthEast <- read.xlsx(xlsxFile=here("SouthEast.xlsx"))
+TEAM_DATA <- read.csv("team_data.csv")
+
+colnames(SouthEast)[2] <- "PH"
+colnames(SouthEast)[3] <- "MH"
+SouthEast <- SouthEast[, -9]
+
+A$Region <- rep("A", nrow(A))
+B$Region <- rep("B", nrow(B))
+
+SouthEast$PH[SouthEast$PH=="YES"] <- "Y"
+SouthEast$PH[SouthEast$PH=="NO"] <- "N"
+TEAM_DATA <- TEAM_DATA[, -1]
+colnames(TEAM_DATA) <- c("Age", "Gender", "PH", "Belief","MH")
+TEAM_DATA$Region <- rep("Z", nrow(TEAM_DATA))
+TEAM_DATA$Smoker <- rep(NA, nrow(TEAM_DATA))
+TEAM_DATA$SESS <- rep(NA, nrow(TEAM_DATA))
+
+TEAM_DATA$PH[TEAM_DATA$PH=="yes-often"] <- "Y"
+TEAM_DATA$PH[TEAM_DATA$PH=="yes-sometimes"] <- "Y"
+TEAM_DATA$PH[TEAM_DATA$PH=="no"] <- "N"
+
+TEAM_DATA$MH[TEAM_DATA$MH=="yes"] <- "Y"
+TEAM_DATA$MH[TEAM_DATA$MH=="no"] <- "N"
+
+TEAM_DATA$Belief[TEAM_DATA$Belief=="yes"] <- "Y"
+TEAM_DATA$Belief[TEAM_DATA$Belief=="no"] <- "N"
+
+colnames(SouthEast)[6] <- "SES5"
+colnames(A)[7] <- "SES5"
+colnames(B)[7] <- "SES5"
+colnames(TEAM_DATA)[8] <- "SES5"
+colnames(P)[7] <- "SES5"
+
+combinedDataCleaned <- merge(A, B, all=TRUE)
+combinedDataCleaned <- merge(P, combinedDataCleaned, all=TRUE)
+combinedDataCleaned <- merge(SouthEast, combinedDataCleaned, all=TRUE)
+combinedDataCleaned <- merge(TEAM_DATA, combinedDataCleaned, all=TRUE)
+
+combinedDataCleaned$PH[combinedDataCleaned$PH=="No"] <- "N"
+combinedDataCleaned$PH[combinedDataCleaned$PH=="Yes"] <- "Y"
+
+write.csv(combinedDataCleaned,"combinedDataCleaned.csv", row.names = FALSE)
+
+```
+

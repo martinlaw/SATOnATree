@@ -1,0 +1,52 @@
+---
+title: "Peer Feedback from HussHussHuss"
+output: html_document
+date: "2026-12-11"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Feedback
+
+The team reviewed all four Rmarkdown documents and we noted only Q3 knits but it does not show the output for the data.
+
+This problem was rectified by uploading the data available from our group and renamed it accordingly inorder to ensure that we have data to continue with in assessing the team.
+
+## Data Cleaning Rmd
+Despite following their cleaning procedures they showed. the final data named Combineddatacleaned was not clean as it had multiple columns for Physical health documented Phusical and Ph and same was for mental health. This shows poor success in R bind merge
+
+We think filtering the NAs led to excessive deletion of rows from 407 to 68 in the final clean data. the NAs filtered from physical and mental health were deleted due to duplication of columns
+
+We basically redid the data cleaning. We ensured all columns are named the same in provided datasets so that merging is easily done. Also we ensured that in each column, the data recorded is following same procedure such as if it Y for Yes this is same in all individual dataset.
+
+We then merged this
+
+## Q1: 
+We made the predictors in the model and the output to be factored so that they can be recognised as binomial
+
+## Q2:
+We noted you didnt reread the data with library(readr) and also you kept install packages for kable in the r part which makes not to knit. Next time keep install in the console
+
+## Q3
+You didnt reread the data but also you made figures and not prevelance we added prop.table to help on that
+
+
+
+
+:
+
+```{r cars}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
